@@ -1,0 +1,332 @@
+/* =========================
+   TEMA ELÉCTRICO NEGRO/AZUL
+   ========================= */
+
+/* Fondo general tipo sci-fi */
+.home-container {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #0a0f1c 0%, #000000 70%);
+  background-color: #000;
+  font-family: "Roboto Mono", Consolas, monospace;
+  color: #dff6ff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   NAVBAR SUPERIOR
+   ========================= */
+.navbar {
+  width: 100%;
+  background: rgba(0, 10, 20, 0.8);
+  border-bottom: 1px solid rgba(0, 247, 255, 0.4);
+  box-shadow:
+    0 15px 40px rgba(0, 255, 255, 0.08),
+    0 0 20px rgba(0, 247, 255, 0.4);
+  padding: 0.75rem 1.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.navbar h1 {
+  margin: 0;
+  color: #00eaff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-shadow: 0 0 8px rgba(0, 234, 255, 0.8),
+               0 0 20px rgba(0, 191, 255, 0.5);
+}
+
+.user-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: #9bdfff;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+/* Botones del navbar: rectos, estilo consola militar */
+.logout-btn,
+.login-btn,
+.register-btn {
+  background: rgba(0, 20, 40, 0.6);
+  border: 1px solid rgba(0, 247, 255, 0.4);
+  color: #00eaff;
+  text-decoration: none;
+  cursor: pointer;
+
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  box-shadow:
+    0 10px 30px rgba(0, 255, 255, 0.1),
+    0 0 15px rgba(0, 255, 255, 0.4);
+
+  transition: all 0.2s ease;
+}
+
+.logout-btn {
+  border-color: rgba(255, 80, 80, 0.5);
+  color: #ff8080;
+  box-shadow:
+    0 10px 30px rgba(255, 80, 80, 0.15),
+    0 0 15px rgba(255, 80, 80, 0.5);
+}
+
+.logout-btn:hover,
+.login-btn:hover,
+.register-btn:hover {
+  background: rgba(0, 40, 60, 0.9);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 15px 40px rgba(0, 255, 255, 0.2),
+    0 0 25px rgba(0, 255, 255, 0.8);
+}
+
+/* =========================
+   CONTENEDOR PRINCIPAL
+   (Cambiamos el layout!)
+   ========================= */
+
+/* Antes tenías todo centrado en una sola tarjeta.
+   Ahora hacemos un "dashboard" de 2 columnas en desktop. */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* En pantallas chicas, se apilan */
+@media (max-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel izquierdo (bienvenida / mensajes) */
+.welcome-message,
+.guest-message {
+  background: rgba(5, 15, 30, 0.6);
+  border-radius: 12px;
+  padding: 1.5rem 1.5rem 2rem;
+  border: 1px solid rgba(0, 247, 255, 0.25);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(0, 247, 255, 0.3);
+  backdrop-filter: blur(10px);
+
+  text-align: left;
+  min-height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Falso borde luminoso interior */
+.welcome-message::before,
+.guest-message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow: 0 0 60px rgba(0, 247, 255, 0.2) inset;
+}
+
+.welcome-message h2,
+.guest-message h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #00eaff;
+  text-shadow: 0 0 8px rgba(0, 234, 255, 0.8),
+               0 0 20px rgba(0, 191, 255, 0.5);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.welcome-message p,
+.guest-message p {
+  color: #7ad8ff;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  max-width: 40ch;
+  text-shadow: 0 0 6px rgba(0,0,0,0.8);
+}
+
+/* =========================
+   PANEL DERECHO
+   (tarjeta de usuario O botones de acceso)
+   ========================= */
+
+/* Tarjeta de usuario logueado */
+.user-card {
+  background: rgba(3, 8, 18, 0.8);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 140, 255, 0.4);
+
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(0, 140, 255, 0.4);
+
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 200px;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .user-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Avatar cuadrado con borde brillante */
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+
+  border: 2px solid rgba(0, 191, 255, 0.7);
+  box-shadow:
+    0 0 20px rgba(0, 191, 255, 0.7),
+    0 15px 25px rgba(0, 0, 0, 0.9);
+}
+
+/* Datos del usuario (nombre, email) */
+.user-details {
+  color: #dff6ff;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  word-break: break-word;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+.user-details p {
+  margin: 0.25rem 0;
+}
+
+.user-details strong {
+  color: #00eaff;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 234, 255, 0.9),
+               0 0 30px rgba(0, 191, 255, 0.6);
+  letter-spacing: 0.03em;
+}
+
+/* =========================
+   BLOQUE DE ACCESO (si NO hay user)
+   ========================= */
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  line-height: 1.2;
+
+  border: 1px solid rgba(0, 247, 255, 0.4);
+  background: rgba(0, 20, 40, 0.6);
+
+  color: #00eaff;
+  text-shadow: 0 0 8px rgba(0, 234, 255, 0.8),
+               0 0 20px rgba(0, 191, 255, 0.5);
+
+  box-shadow:
+    0 10px 30px rgba(0, 255, 255, 0.1),
+    0 0 20px rgba(0, 255, 255, 0.4);
+
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  border-color: rgba(0, 191, 255, 0.6);
+  color: #7ad8ff;
+}
+
+.btn-secondary {
+  border-color: rgba(0, 140, 255, 0.6);
+  color: #9bd3ff;
+}
+
+.btn:hover {
+  background: rgba(0, 40, 60, 0.9);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 15px 40px rgba(0, 255, 255, 0.2),
+    0 0 25px rgba(0, 255, 255, 0.8);
+}
+
+/* =========================
+   EXTRA: estados de texto
+   ========================= */
+
+.guest-message p,
+.welcome-message p {
+  opacity: 0.9;
+}
+
+.welcome-message .status-ok {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: #6dffb7;
+  text-shadow:
+    0 0 8px rgba(0,255,170,0.7),
+    0 0 20px rgba(0,255,170,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   RESPONSIVE NAV / HEADER STACK
+   ========================= */
+@media (max-width: 500px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .user-info {
+    text-align: left;
+    font-size: 0.7rem;
+  }
+}
